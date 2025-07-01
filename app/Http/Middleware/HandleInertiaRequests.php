@@ -2,10 +2,13 @@
 
 namespace App\Http\Middleware;
 
-use Illuminate\Foundation\Inspiring;
+use App\Models\Personalisation;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Middleware;
-use Tighten\Ziggy\Ziggy;
+use Laravolt\Avatar\Avatar;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -37,20 +40,59 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
-        [$message, $author] = str(Inspiring::quotes()->random())->explode('-');
+        $avatar = new Avatar(config('laravolt.avatar'));
+        $personalisation = Personalisation::first() ?? new Personalisation();
 
-        return [
-            ...parent::share($request),
-            'name' => config('app.name'),
-            'quote' => ['message' => trim($message), 'author' => trim($author)],
-            'auth' => [
-                'user' => $request->user(),
+        return array_merge(
+            parent::share($request),
+            [
+                'auth' => [
+                    'user' => $request->user() ? [
+                        'id' => $request->user()->id,
+                        'name' => $request->user()->name,
+                        'username' => $request->user()->username,
+                        'roles' => $request->user()->roles->pluck('name'),
+                        'permissions' => $request->user()->getAllPermissions()->pluck('name'),
+                        'avatar' => $avatar
+                            ->create($request->user()->name)
+                            ->setTheme('pastel')
+                            ->setFontSize(48)
+                            ->setDimension(100, 100)
+                            ->toBase64(),
+                    ] : null,
+                ],
+
+                'csrf_token' => csrf_token(),
+
+                'flash' => [
+                    'message' => fn() => $request->session()->get('message'),
+                    'success' => fn() => $request->session()->get('success'),
+                    'error' => fn() => $request->session()->get('error'),
+                    'status' => fn() => $request->session()->get('status'),
+                    'warning' => fn() => $request->session()->get('warning'),
+                    'info' => fn() => $request->session()->get('info'),
+                    'danger' => fn() => $request->session()->get('danger'),
+                    'all' => fn() => $request->session()->get('_flash.old', []),
+                    'recovery-codes-generated' => fn() => $request->session()->get('recovery-codes-generated'),
+                    'two-factor-authentication-enabled' => fn() => $request->session()->get('two-factor-authentication-enabled'),
+                    'two-factor-authentication-disabled' => fn() => $request->session()->get('two-factor-authentication-disabled'),
+                    'verification-link-sent' => fn() => $request->session()->get('verification-link-sent'),
+                    'profile-information-updated' => fn() => $request->session()->get('profile-information-updated'),
+                ],
+
+                'personalisation' => [
+                    'app_name' => $personalisation->app_name,
+                    'app_logo' => $personalisation->app_logo ? Storage::url($personalisation->app_logo) : null,
+                    'app_logo_dark' => $personalisation->app_logo_dark ? Storage::url($personalisation->app_logo_dark) : null,
+                    'favicon' => $personalisation->favicon ? Storage::url($personalisation->favicon) : null,
+                    'footer_text' => $personalisation->footer_text,
+                    'copyright_text' => $personalisation->copyright_text,
+                ],
+
+                'settings' => [
+                    'passwordlessLogin' => DB::table('settings')->value('passwordless_login') ?? true,
+                ],
             ],
-            'ziggy' => fn (): array => [
-                ...(new Ziggy)->toArray(),
-                'location' => $request->url(),
-            ],
-            'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
-        ];
+        );
     }
 }
