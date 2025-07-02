@@ -46,9 +46,11 @@ export default function Testing({ items }: {
                 <p>Ini cuman testing doangs</p>
                 {/* <p>{ items }</p> */}
 
-                {items.map(({ nama }, index) => {
+                {items.map(({ id, nama }, index) => {
                     return (
-                        <p key={index}>{ (index + 1) + '. ' + nama }</p>
+                        <>
+                            <p key={index}>{(index + 1) + '. ' + nama}  |  <button><a href={`/testing/edit/${id}`}>Edit</a></button> | <button><a href={`/delete/testing/${id}`}>Delete</a></button></p>
+                        </>
                     )
                 })}
             </div>

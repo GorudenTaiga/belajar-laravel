@@ -38,7 +38,7 @@ class TestingController extends Controller
                 'nama' => $request->nama
             ]);
             if ($testing) {
-                return Inertia::render('testing', ['items' => Testing::all()]);
+                return back();
             }
         }
     }
@@ -54,24 +54,33 @@ class TestingController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Testing $testing)
+    public function edit(Testing $testing, $id)
     {
-        //
+        return Inertia::render('editTesting', [
+            'items' => Testing::where('id', $id)->first()
+        ]);
+        // dd(Testing::where('id', $id)->first());
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateTestingRequest $request, Testing $testing)
+    public function update(UpdateTestingRequest $request, $id)
     {
-        //
+        if ($request->hasAny('nama')) {
+            if (Testing::where('id', $id)->update(['nama' => $request->nama])) {
+                return redirect()->route('testing');
+            }
+        }
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Testing $testing)
+    public function destroy(Testing $testing, $id)
     {
-        //
+        if ($testing->where('id', $id)->delete()) {
+            return back();
+        }
     }
 }
