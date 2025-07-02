@@ -23,6 +23,11 @@ const mainNavItems: NavItem[] = [
         href: '/users',
         icon: LayoutGrid,
     },
+    {
+        title: 'Login History',
+        href: '/login-history',
+        icon: LayoutGrid
+    }
 ];
 
 const footerNavItems: NavItem[] = [

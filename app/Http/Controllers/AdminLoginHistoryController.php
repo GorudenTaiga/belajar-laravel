@@ -9,16 +9,15 @@ use Jenssegers\Agent\Agent;
 
 class AdminLoginHistoryController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('permission:view-login-history');
-    }
+    // public function __construct()
+    // {
+    //     // $this->middleware('permission:view-login-history');
+    // }
     
 
     public function index(Request $request)
     {
-        $loginHistory = LoginHistory::with('user')
-            ->select([
+        $loginHistory = LoginHistory::select([
                 'id',
                 'user_id',
                 'user_type',
@@ -32,26 +31,27 @@ class AdminLoginHistoryController extends Controller
                 $agent = new Agent();
                 $agent->setUserAgent($item->user_agent);
 
-                $item->login_at_diff = $item->login_at?->diffForHumans();
-                $item->logout_at_diff = $item->logout_at?->diffForHumans();
-                $item->device_info = [
-                    'device' => $agent->device() ?: 'Unknown',
-                    'platform' => $agent->platform() ?: 'Unknown',
-                    'browser' => $agent->browser() ?: 'Unknown',
-                ];
+                // $item->login_at_diff = $item->login_at?->diffForHumans();
+                $item->logout_at_diff = $item->logout_at?->diffForHumans() ?? '-';
 
-                $item->status = [
-                    'success' => $item->login_successful ?? true,
-                ];
+                $item->device_info = $agent->device().' '.$agent->platform().'/'.$agent->browser();
+
+                // $item->status = [
+                //     'success' => $item->login_successful ?? true,
+                // ];
+    
+                $item->status = $item->login_successful ? 'Success' : 'Failed';
 
                 $item->username = $item->user?->name ?? 'Unknown User';
 
                 return $item;
-            });
+            })
+            ->getCollection();
 
-        return Inertia::render('Admin/IndexLoginHistoryPage', [
+        return Inertia::render('IndexLoginHistoryPage', [
             'loginHistory' => $loginHistory
         ]);
+        // dd($loginHistory);
     }
     
 

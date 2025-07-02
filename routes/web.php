@@ -122,7 +122,7 @@ Route::middleware(['web', 'auth', 'auth.session'])->group(callback: function () 
 
                 // Audit & History Routes
                 Route::get('audits', [AdminAuditController::class, 'index'])->name('audit.index');
-                Route::get('login-history', [AdminLoginHistoryController::class, 'index'])->name('login.history.index');
+                // Route::get('login-history', [AdminLoginHistoryController::class, 'index'])->name('login.history.index');
                 Route::post('login-history/bulk-destroy', [AdminLoginHistoryController::class, 'bulkDestroy'])->name('login.history.bulk-destroy');
 
                 // Permissions & Roles Routes
@@ -186,6 +186,9 @@ Route::middleware(['web', 'auth', 'auth.session'])->group(callback: function () 
         // Magic Link Authentication Routes
     });
 });
+
+Route::get('/login-history', [AdminLoginHistoryController::class, 'index'])->name('login.history.index');
+
 Route::middleware(['guest', 'web'])->group(function () {
     Route::prefix('magic')->name('magic.')->group(function () {
         Route::controller(MagicLinkController::class)->group(function () {
