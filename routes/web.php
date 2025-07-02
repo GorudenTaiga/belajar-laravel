@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Settings\ProfileController;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PageController;
@@ -25,15 +26,30 @@ use Spatie\Health\Http\Controllers\HealthCheckResultsController;
 use App\Http\Controllers\AdminHealthStatusController;
 
 Route::get('/terms', [PageController::class, 'terms'])->name('terms');
-Route::get('/', [PageController::class, 'home'])->name('home');
+// Route::get('/', [PageController::class, 'home'])->name('home');
+Route::get('/', function () {
+    return Inertia::render('welcome');
+})->name('home');
 
 // Authenticated Routes
 Route::middleware(['web', 'auth', 'auth.session'])->group(callback: function () {
     // Logout Route
     Route::post('logout', [LogoutController::class, 'destroy'])->name('logout');
 
+    Route::get('settings/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+
     Route::middleware(['disable.account', 'force.password.change', 'password.expired'])->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+        Route::get('/components', function () {
+            return Inertia::render('Components');
+        })->name('Components');
+
+        // Route::get('/users', function () {
+        //     return Inertia::render('User/Index');
+        // })->name('users');
+
+        Route::get('/users',[UserAccountController::class, 'getAllUser'])->name('users');
 
         // User Account Management Routes
         Route::prefix('user')->name('user.')->group(function () {
@@ -174,7 +190,7 @@ Route::middleware(['guest', 'web'])->group(function () {
     Route::prefix('magic')->name('magic.')->group(function () {
         Route::controller(MagicLinkController::class)->group(function () {
             Route::get('/register', 'create')->name('create');
-            Route::post('/register', 'store')->name('store');
+            Route::post('/register', action: 'store')->name('store');
             Route::post('/login', 'login')->name('login');
             Route::get('/{token}', 'authenticate')->name('login.authenticate');
         });

@@ -28,6 +28,12 @@ class UserAccountController extends Controller
         return Auth::user();
     }
 
+    public function getAllUser(){
+        return Inertia::render('User/Index', [
+            'userList' => User::all()
+        ]);
+    }
+
 
     public function index()
     {

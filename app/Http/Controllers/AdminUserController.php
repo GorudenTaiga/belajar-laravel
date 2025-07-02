@@ -19,7 +19,7 @@ class AdminUserController extends Controller
 
     public function index(Request $request)
     {
-        return Inertia::render('Admin/User/IndexUserPage', [
+        return Inertia::render('User/Index', [
             'users' => User::query()
                 ->with(['roles', 'permissions'])
                 ->latest()
