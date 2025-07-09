@@ -58,6 +58,10 @@ class AppServiceProvider extends ServiceProvider
                     'version' => config('app.version'),
                     'name' => config('app.name'),
                 ],
+                'flash' => fn () => [
+                    'success' => session('success'),
+                    'error' => session('error'),
+                ],
                 'personalisation' => fn () => $personalisation
             ]);
         }

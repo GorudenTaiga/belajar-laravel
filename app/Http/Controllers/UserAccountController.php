@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -30,7 +31,8 @@ class UserAccountController extends Controller
 
     public function getAllUser(){
         return Inertia::render('User/Index', [
-            'userList' => User::all()
+            // 'userList' => User::all()
+            'userList' => User::query()->orderBy('created_at', 'desc')->get(),
         ]);
     }
 
