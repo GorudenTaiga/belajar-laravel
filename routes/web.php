@@ -173,6 +173,8 @@ Route::middleware(['web', 'auth', 'auth.session'])->group(callback: function () 
             Route::get('/financial-metrics', [DashboardController::class, 'refreshFinancialMetrics']);
         });
 
+        Route::get('/logout/device/{loginHistory}', [AdminLoginHistoryController::class, 'logout']);
+
         // Documentation Routes
         Route::prefix('documentation')->name('documentation.')->group(function () {
             Route::controller(DocumentationController::class)->group(function () {

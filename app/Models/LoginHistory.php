@@ -19,6 +19,10 @@ class LoginHistory extends Model
         'logout_at'
     ];
 
+    // public function user() {
+    //     return $this->belongsTo(User::class);
+    // }
+
 
     protected $casts = [
         'login_successful' => 'boolean',

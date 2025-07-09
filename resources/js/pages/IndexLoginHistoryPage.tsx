@@ -1,8 +1,12 @@
 import AppLayout from '@/layouts/app-layout'
 import { BreadcrumbItem } from '@/types'
+import Button from '@mui/material/Button'
+import { Head } from '@inertiajs/react'
 // import { Head } from '@inertiajs/react'
 import Paper from '@mui/material/Paper'
+import Stack from '@mui/material/Stack'
 import { DataGrid, GridColDef } from '@mui/x-data-grid'
+import { Delete } from '@mui/icons-material'
 // import React, { useState } from 'react'
 
 type typeLog = {
@@ -33,6 +37,25 @@ const column: GridColDef[] = [
   },
   {
     field: 'status', headerName: 'Status', width: 90
+  }, 
+  {
+    field: 'action', headerName: 'Action', width: 130, renderCell: (params) => {
+    console.log("🚀 ~ params:", params)
+      return (
+        <Stack direction='row' spacing={1}>
+          <a href={'/logout/device/' + params.row.id}>
+            <Button
+              variant='contained'
+              color='error'
+              size='medium'
+              startIcon={<Delete fontSize='small' className='text-red mr-0' style={{ marginRight: '0px' }} />}
+            >
+              Logout
+            </Button>
+          </a>
+        </Stack>
+      )
+    }
   }
 ]
 
@@ -96,7 +119,7 @@ export default function IndexAuditPage({loginHistory}: loginLog) {
   
   return (
     <AppLayout breadcrumbs={breadcrumbs}>
-      {/* <Head title='Login History' /> */}
+      <Head title='Login History' />
       <main>
       <div>
           <Paper sx={{ height: 400, width: '100%' }}>
