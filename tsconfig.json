@@ -117,6 +117,6 @@
     "include": [
         "resources/js/**/*.ts",
         "resources/js/**/*.d.ts",
-        "resources/js/**/*.tsx", "resources/js/hooks/use-mobile-navigation.js", "resources/js/pages/testing.tsx", "resources/js/components/user-info.jsx",
+        "resources/js/**/*.tsx", "resources/js/hooks/use-mobile-navigation.js", "resources/js/pages/Testing.tsx", "resources/js/components/user-info.jsx",
     ]
 }

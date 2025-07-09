@@ -3,8 +3,12 @@ import { type BreadcrumbItem } from '@/types';
 import { Head, router, useForm } from '@inertiajs/react';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
+<<<<<<< HEAD
 import { DataGrid, GridColDef, GridRenderCellParams } from '@mui/x-data-grid'; // Import GridColDef and GridRenderCellParams
 import { useState } from 'react';
+=======
+// import { DeleteIcon, EditIcon } from 'lucide-react';
+>>>>>>> d526f95080b1dfe78205b987df79f870cb253783
 
 import { Delete, Edit } from '@mui/icons-material';
 import IconButton from '@mui/material/IconButton';
