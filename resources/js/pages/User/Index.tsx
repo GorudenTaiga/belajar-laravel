@@ -1,73 +1,74 @@
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
-import { Head } from '@inertiajs/react';
-
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
-import DialogTitle from '@mui/material/DialogTitle';
-
-import Button from '@mui/material/Button';
+import { Head, router, useForm } from '@inertiajs/react';
 import Paper from '@mui/material/Paper';
-import { DataGrid, GridColDef } from '@mui/x-data-grid';
-import { useState } from 'react';
 import Stack from '@mui/material/Stack';
+<<<<<<< HEAD
+import { DataGrid, GridColDef, GridRenderCellParams } from '@mui/x-data-grid'; // Import GridColDef and GridRenderCellParams
+import { useState } from 'react';
+=======
 // import { DeleteIcon, EditIcon } from 'lucide-react';
+>>>>>>> d526f95080b1dfe78205b987df79f870cb253783
 
-import { Edit, Delete } from '@mui/icons-material';
+import { Delete, Edit } from '@mui/icons-material';
+import IconButton from '@mui/material/IconButton';
+import Typography from '@mui/material/Typography';
+import ModalConfirmHapus from './ModalConfirmHapus';
 
-const columns: GridColDef[] = [
-    { field: 'name', headerName: 'Name', width: 200 },
-    { field: 'email', headerName: 'Email', width: 200 },
+type UserRowType = {
+    id: string;
+    name: string;
+    email: string;
+    created_id: string;
+};
+
+type ColumnsProps = {
+    setOpen: React.Dispatch<React.SetStateAction<boolean>>;
+    setIdHapus: React.Dispatch<React.SetStateAction<string>>;
+};
+
+// --- Columns Definition Function ---
+// Now `Columns` takes an object with an `onDelete` property.
+const Columns = ({ setOpen, setIdHapus }: ColumnsProps): GridColDef<UserRowType>[] => [
+    { field: 'name', headerName: 'NAME', width: 300 },
+    { field: 'email', headerName: 'EMAIL', width: 250 },
+    { field: 'created_at_formatted', headerName: 'CREATED AT', width: 200 },
     {
-      field: 'actions',
-      headerName: 'Actions',
-      width: 150,
-      sortable: false,
-      filterable: false,
-      renderCell: (params) => {
-        return (
-          <Stack direction="row" spacing={1}>
-            <Button
-              variant="contained"
-              color="primary"
-              size="medium"
-              startIcon={<Edit />}
-            //   onClick={() => handleEditClick(params.row.id)}
-            >
-              
-            </Button>
-            <Button
-              variant="contained"
-              color="error"
-              size="medium"
-              startIcon={<Delete fontSize="small"
-											className="text-red mr-0" style={{marginRight:'0px'}} />}
-            //   onClick={() => handleDeleteClick(params.row.id)}
-            >
-              
-            </Button>
-          </Stack>
-        );
-      },
-    }
-
+        field: 'actions',
+        headerName: 'ACTIONS',
+        width: 150,
+        sortable: false,
+        filterable: false,
+        // Use GridRenderCellParams for accurate typing of `params`
+        renderCell: (params: GridRenderCellParams<UserRowType>) => {
+            return (
+                <Stack direction="row" spacing={1}>
+                    <IconButton
+                        onClick={() => router.visit(`admin/users/${params.row.id}`)}
+                        color="primary"
+                        className="text-blue-700"
+                        aria-label="Edit"
+                    >
+                        <Edit />
+                    </IconButton>
+                    <IconButton
+                        onClick={() => {
+                            setIdHapus(params.row.id);
+                            setOpen(true);
+                        }}
+                        color="error"
+                        className="text-blue-700"
+                        aria-label="Edit"
+                    >
+                        <Delete />
+                    </IconButton>
+                </Stack>
+            );
+        },
+    },
 ];
 
-const rows = [
-    { id: 1, email: 'Snow', name: 'Jon', age: 35 },
-    { id: 2, email: 'Lannister', name: 'Cersei', age: 42 },
-    { id: 3, email: 'Lannister', name: 'Jaime', age: 45 },
-    { id: 4, email: 'Stark', name: 'Arya', age: 16 },
-    { id: 5, email: 'Targaryen', name: 'Daenerys', age: null },
-    { id: 6, email: 'Melisandre', name: null, age: 150 },
-    { id: 7, email: 'Clifford', name: 'Ferrara', age: 44 },
-    { id: 8, email: 'Frances', name: 'Rossini', age: 36 },
-    { id: 9, email: 'Roxie', name: 'Harvey', age: 65 },
-];
-
-const paginationModel = { page: 0, pageSize: 5 };
+const paginationModel = { page: 0, pageSize: 10 };
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -76,23 +77,43 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
 ];
 
-interface userType{
-    userList : typeUser[]
+// Interface for the component's props. userList now uses UserRowType.
+interface UserProps {
+    userList: UserRowType[];
 }
 
-type typeUser = {
-    name? : string,
-    email? : string
+interface UserFormData {
+    id: string;
+    name: string;
+    email: string;
+    password?: string; // Make password optional since it's not always sent
+    password_confirmation?: string; // Make password_confirmation optional
+    role: number;
+    force_password_change: boolean;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    [key: string]: any;
 }
 
-export default function Users({userList} : userType) {
+export default function Users({ userList }: UserProps) {
     const [open, setOpen] = useState(false);
+    const [idHapus, setIdHapus] = useState('');
 
-    const handleClickOpen = () => {
-        setOpen(true);
-    };
+    // const { flash } = usePage().props;
 
-    const handleClose = () => {
+    const { delete: destroy } = useForm<UserFormData>({
+        id: '',
+        name: '',
+        email: '',
+        password: '',
+        password_confirmation: '',
+        role: 2,
+        force_password_change: false,
+    });
+
+    // The actual function that performs the delete operation.
+    // const handleDeleteUser = (id: string) => {
+    const handleDeleteUser = () => {
+        destroy(`/admin/users/${idHapus}`); // Ensure this route is correct for deleting users
         setOpen(false);
     };
 
@@ -100,40 +121,37 @@ export default function Users({userList} : userType) {
         <>
             <AppLayout breadcrumbs={breadcrumbs}>
                 <Head title="Manage Users" />
-                <main>
-                    <div className="flex">
+                <main className="mx-10 my-7 rounded border border-gray-700">
+                    <div className="flex items-center justify-between p-7">
                         <div>
-                            <h1>Users</h1>
-                            <p>Manage system users and their access</p>
+                            <Typography variant="h5" sx={{ fontWeight: 'bold', marginBottom: '5px' }}>
+                                Users
+                            </Typography>
+                            <Typography variant="subtitle2" className="text-gray-400">
+                                Manage system users and their access
+                            </Typography>
                         </div>
-                        <button onClick={handleClickOpen}>Add User</button>
+                        <a href="/admin/users/create">
+                            <button className="cursor-pointer rounded border border-gray-500 bg-gray-600 px-4 py-2 hover:bg-gray-900">
+                                Add User
+                            </button>
+                        </a>
                     </div>
-                    <Paper sx={{ height: 400, width: '100%' }}>
+                    {/* <Paper sx={{ height: 400, width: '100%' }}> */}
+                    <Paper className="bg-black p-5">
                         <DataGrid
                             rows={userList}
-                            columns={columns}
+                            // Pass an object with the onDelete callback to the Columns function
+                            columns={Columns({ setIdHapus, setOpen })}
                             initialState={{ pagination: { paginationModel } }}
-                            pageSizeOptions={[5, 10]}
-                            // checkboxSelection
-                            sx={{ border: 0 }}
+                            pageSizeOptions={[10, 20, 50]}
+                            sx={{ borderRadius: '10px' }}
+                            disableRowSelectionOnClick
                         />
                     </Paper>
                 </main>
             </AppLayout>
-            <Dialog open={open} onClose={handleClose} aria-labelledby="alert-dialog-title" aria-describedby="alert-dialog-description">
-                <DialogTitle id="alert-dialog-title">{"Use Google's location service?"}</DialogTitle>
-                <DialogContent>
-                    <DialogContentText id="alert-dialog-description">
-                        Let Google help apps determine location. This means sending anonymous location data to Google, even when no apps are running.
-                    </DialogContentText>
-                </DialogContent>
-                <DialogActions>
-                    <Button onClick={handleClose}>Disagree</Button>
-                    <Button onClick={handleClose} autoFocus>
-                        Agree
-                    </Button>
-                </DialogActions>
-            </Dialog>
+            <ModalConfirmHapus handleDeleteUser={handleDeleteUser} open={open} setOpen={setOpen} />
         </>
     );
 }

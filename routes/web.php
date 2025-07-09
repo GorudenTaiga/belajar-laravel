@@ -96,7 +96,7 @@ Route::middleware(['web', 'auth', 'auth.session'])->group(callback: function () 
         Route::get('charts', [ChartController::class, 'index'])->name('chart.index');
 
         // Protected Routes requiring 2FA
-        Route::middleware(['require.two.factor'])->group(function () {
+        // Route::middleware(['require.two.factor'])->group(function () {
             // Admin Routes
             Route::prefix('admin')->name('admin.')->group(function () {
                 // Settings Routes
@@ -112,7 +112,7 @@ Route::middleware(['web', 'auth', 'auth.session'])->group(callback: function () 
                 Route::prefix('users')->name('user.')->group(function () {
                     Route::controller(AdminUserController::class)->group(function () {
                         Route::get('/', 'index')->name('index');
-                        Route::get('/create', 'create')->name('create');
+                        Route::get('/create', 'create')->name('createUser');
                         Route::post('/', 'store')->name('store');
                         Route::get('/{id}', 'edit')->name('edit');
                         Route::put('/{id}', 'update')->name('update');
@@ -165,7 +165,7 @@ Route::middleware(['web', 'auth', 'auth.session'])->group(callback: function () 
                     Route::post('refresh', 'runHealthChecks')->name('refresh');
                 });
             });
-        });
+        // });
 
         // Dashboard API endpoints
         Route::prefix('api/dashboard')->group(function () {
