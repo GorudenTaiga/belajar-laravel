@@ -38,6 +38,9 @@ Route::middleware(['web', 'auth', 'auth.session'])->group(callback: function () 
 
     Route::get('settings/profile', [ProfileController::class, 'edit'])->name('profile.edit');
 
+
+    // Route::get('/audit', [AdminAuditController::class, 'index'])->name('audit');
+
     Route::middleware(['disable.account', 'force.password.change', 'password.expired'])->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 

@@ -1,17 +1,18 @@
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
+import { FaHome } from 'react-icons/fa';
 import { NavUser } from '@/components/nav-user';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
-import { BookOpen, Folder, LayoutGrid } from 'lucide-react';
+import { BookOpen, Folder, HouseIcon, LayoutGrid, TimerIcon, TrendingUp, UserIcon } from 'lucide-react';
 import AppLogo from './app-logo';
 
 const mainNavItems: NavItem[] = [
     {
         title: 'Dashboard',
         href: '/dashboard',
-        icon: LayoutGrid,
+        icon: HouseIcon,
     },
     {
         title: 'Components',
@@ -21,12 +22,17 @@ const mainNavItems: NavItem[] = [
     {
         title: 'Users',
         href: '/users',
-        icon: LayoutGrid,
+        icon: UserIcon,
     },
     {
         title: 'Login History',
         href: '/login-history',
-        icon: LayoutGrid
+        icon: TimerIcon
+    },
+    {
+        title: 'User Audits',
+        href: '/admin/audits',
+        icon: TrendingUp
     }
 ];
 
