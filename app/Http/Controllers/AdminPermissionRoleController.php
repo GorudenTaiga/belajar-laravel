@@ -81,4 +81,10 @@ class AdminPermissionRoleController extends Controller
             // 'protectedPermissions' => $this->getProtectedPermissions(),
         ]);
     }
+    
+    public function formPermission(){
+        return Inertia::render('Admin/PermissionRole/FormPermission', [
+            'aksi' => 'tambah'
+        ]);
+    }
 }

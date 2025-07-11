@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Inertia\Inertia;
 use Spatie\Permission\Models\Permission;
 
 class AdminPermissionController extends Controller
@@ -16,8 +17,10 @@ class AdminPermissionController extends Controller
 
     public function __construct()
     {
-        $this->middleware('permission:manage-permissions');
+        // $this->middleware('permission:manage-permissions');
     }
+
+
 
 
     public function store(Request $request)
@@ -38,6 +41,15 @@ class AdminPermissionController extends Controller
 
         Permission::create($validatedData);
         session()->flash('success', 'Permission created successfully.');
+    }
+
+    public function edit($permission){
+        $Permission = Permission::findOrFail($permission);
+
+        return Inertia::render('Admin/PermissionRole/FormPermission', [
+            'aksi' => 'edit',
+            'Permission' => $Permission
+        ]);
     }
 
 
