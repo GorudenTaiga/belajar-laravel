@@ -13,14 +13,14 @@ use Inertia\Inertia;
 class AdminRoleController extends Controller
 {
     use HasProtectedRoles;
-    
+
 
     public function __construct()
     {
-        $this->middleware(['auth', 'permission:manage-roles']);
+        // $this->middleware(['auth', 'permission:manage-roles']);
     }
 
-    
+
     public function index()
     {
         $roles = Role::with('permissions')->get()->map(function ($role) {
@@ -61,7 +61,57 @@ class AdminRoleController extends Controller
             $role->syncPermissions($request->permissions);
         }
 
-        return redirect()->route('admin.role.index')->with('success', 'Role created successfully.');
+        return redirect()->route('admin.permission.role.index')->with('success', 'Role created successfully.');
+    }
+
+    public function edit($role)
+    {
+        
+        $permissions = Permission::get()->map(function ($permission) {
+            return [
+                'id' => $permission->id,
+                'name' => $permission->name,
+                'description' => $permission->description,
+                'created_at' => $permission->created_at->diffForHumans(),
+                // 'is_protected' => $this->isProtectedPermission($permission->name)
+            ];
+        });
+        // $role = Role::findOrFail($role);
+
+        $idRole = $role;
+        $roleDetail = Role::select('id', 'name', 'description', 'created_at')
+            ->with([
+                'permissions:id,name,description',
+                'users' => function ($query) {
+                    $query->select('id');
+                }
+            ])
+            ->findOrFail($idRole); // <-- Ganti 'get()' dengan 'findOrFail($id)'
+
+        // Setelah mendapatkan satu objek Role, Anda bisa langsung memetakannya
+        $roleDetail = [
+            'id' => $roleDetail->id,
+            'name' => $roleDetail->name,
+            'description' => $roleDetail->description,
+            'users_count' => $roleDetail->users->count(),
+            'permissions' => $roleDetail->permissions->map(function ($permission) {
+                return [
+                    'id' => $permission->id,
+                    'name' => $permission->name,
+                    'description' => $permission->description
+                ];
+            }),
+            'created_at' => $roleDetail->created_at->diffForHumans(),
+            'is_protected' => $this->isProtectedRole($roleDetail->name)
+        ];
+
+        return Inertia::render('Admin/PermissionRole/FormRole', [
+            'permissions' => $permissions,
+            'role' => $roleDetail,
+            'aksi' => 'edit'
+            // 'protectedRoles' => $this->getProtectedRoles(),
+            // 'protectedPermissions' => $this->getProtectedPermissions(),
+        ]);
     }
 
 
@@ -96,21 +146,21 @@ class AdminRoleController extends Controller
             $role->syncPermissions($request->permissions);
         }
 
-        return redirect()->route('admin.role.index')->with('success', 'Role updated successfully.');
+        return redirect()->route('admin.permission.role.index')->with('success', 'Role updated successfully.');
     }
-    
+
 
     public function destroy(string $id): RedirectResponse
     {
         $role = Role::findOrFail($id);
 
         if ($this->isProtectedRole($role->name)) {
-            return redirect()->route('admin.role.index')
+            return redirect()->route('admin.permission.role.index')
                 ->with('error', 'Cannot delete system role: ' . $role->name);
         }
 
         $role->delete();
 
-        return redirect()->route('admin.role.index')->with('success', 'Role deleted successfully.');
+        return redirect()->route('admin.permission.role.index')->with('success', 'Role deleted successfully.');
     }
 }

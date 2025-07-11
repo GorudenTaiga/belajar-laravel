@@ -27,6 +27,11 @@ const mainNavItems: NavItem[] = [
         title: 'Login History',
         href: '/login-history',
         icon: LayoutGrid
+    },
+    {
+        title: 'User Access Management',
+        href: '/admin/permissions/roles',
+        icon: LayoutGrid
     }
 ];
 

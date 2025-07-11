@@ -16,7 +16,7 @@ class AdminPermissionRoleController extends Controller
 
     public function __construct()
     {
-        $this->middleware('permission:view-permissions-roles');
+        // $this->middleware('permission:view-permissions-roles');
     }
     
 
@@ -60,6 +60,25 @@ class AdminPermissionRoleController extends Controller
             'users' => $users,
             'protectedRoles' => $this->getProtectedRoles(),
             'protectedPermissions' => $this->getProtectedPermissions(),
+        ]);
+    }
+
+    public function createForm(){
+        $permissions = Permission::get()->map(function ($permission) {
+            return [
+                'id' => $permission->id,
+                'name' => $permission->name,
+                'description' => $permission->description,
+                'created_at' => $permission->created_at->diffForHumans(),
+                'is_protected' => $this->isProtectedPermission($permission->name)
+            ];
+        });
+
+        return Inertia::render('Admin/PermissionRole/FormRole', [
+            'permissions' => $permissions,
+            'aksi' => 'tambah'
+            // 'protectedRoles' => $this->getProtectedRoles(),
+            // 'protectedPermissions' => $this->getProtectedPermissions(),
         ]);
     }
 }

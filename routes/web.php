@@ -127,6 +127,7 @@ Route::middleware(['web', 'auth', 'auth.session'])->group(callback: function () 
 
                 // Permissions & Roles Routes
                 Route::get('permissions/roles', [AdminPermissionRoleController::class, 'index'])->name('permission.role.index');
+                Route::get('permissions/create-roles', [AdminPermissionRoleController::class, 'createForm'])->name('permission.role.index.create');
                 Route::resource('roles', AdminRoleController::class)->except('show')->names('role');
                 Route::resource('permissions', AdminPermissionController::class)->except('show')->names('permission');
 
