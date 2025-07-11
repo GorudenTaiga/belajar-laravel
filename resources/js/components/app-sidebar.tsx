@@ -1,6 +1,6 @@
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
-import { FaHome } from 'react-icons/fa';
+// import { FaHome } from 'react-icons/fa';
 import { NavUser } from '@/components/nav-user';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem } from '@/types';
@@ -33,6 +33,11 @@ const mainNavItems: NavItem[] = [
         title: 'User Audits',
         href: '/admin/audits',
         icon: TrendingUp
+    },
+    {
+        title: 'User Access Management',
+        href: '/admin/permissions/roles',
+        icon: LayoutGrid
     }
 ];
 
