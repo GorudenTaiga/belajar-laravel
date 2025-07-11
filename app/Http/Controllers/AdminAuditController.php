@@ -12,12 +12,20 @@ class AdminAuditController extends Controller
 {
     public function __construct()
     {
-        $this->middleware('permission:view-audits');
+        // $this->middleware('permission:view-audits');
     }
     
 
     public function index(Request $request)
     {
+        // return dd(Audit::select([
+        //     '*'
+        // ])
+        //     ->with('user')
+        //     ->latest()
+        //     ->paginate($request->input('per_page', 10)
+            
+        // ));
         return inertia('Admin/IndexAuditPage', [
             'audits' => Audit::query()
                 ->with('user')
