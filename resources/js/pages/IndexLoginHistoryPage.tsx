@@ -7,6 +7,7 @@ import Paper from '@mui/material/Paper'
 import Stack from '@mui/material/Stack'
 import { DataGrid, GridColDef } from '@mui/x-data-grid'
 import { Delete } from '@mui/icons-material'
+import Typography from '@mui/material/Typography'
 // import React, { useState } from 'react'
 
 type typeLog = {
@@ -120,18 +121,23 @@ export default function IndexAuditPage({loginHistory}: loginLog) {
   return (
     <AppLayout breadcrumbs={breadcrumbs}>
       <Head title='Login History' />
-      <main>
-      <div>
-          <Paper sx={{ height: 400, width: '100%' }}>
-            <DataGrid
-              rows={loginHistory}
-              columns={column}
-              initialState={{ pagination: { paginationModel }, sorting: {sortModel: [{field: 'id', sort: 'asc'}]} }}
-              checkboxSelection
-              sx={{ border: 0 }}
-            />
-          </Paper>
-      </div>
+      <main className='mx-10 my-7 rounded border border-gray-700'>
+        <div className="justify-between p-7">
+          <Typography variant='h5' sx={{ fontWeight: 'bold', marginBottom: '5px' }}>
+            Login History
+          </Typography>
+          <Typography variant='subtitle2' className='text-gray-400'>
+            View and monitor login history
+          </Typography>
+        </div>
+        <Paper className='bg-black p-5'>
+          <DataGrid
+            rows={loginHistory}
+            columns={column}
+            initialState={{ pagination: { paginationModel }, sorting: {sortModel: [{field: 'id', sort: 'asc'}]} }}
+            checkboxSelection
+          />
+        </Paper>
       </main>
     </AppLayout>
   )
