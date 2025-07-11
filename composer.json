@@ -21,6 +21,7 @@
         "laravel/scout": "^10.12",
         "laravel/tinker": "^2.9",
         "laravolt/avatar": "^5.1",
+        "nwidart/laravel-modules": "^12.0",
         "owen-it/laravel-auditing": "^13.6",
         "rinvex/countries": "^9.0",
         "spatie/laravel-backup": "^9.1",
@@ -76,7 +77,8 @@
         "sort-packages": true,
         "allow-plugins": {
             "pestphp/pest-plugin": true,
-            "php-http/discovery": true
+            "php-http/discovery": true,
+            "wikimedia/composer-merge-plugin": true
         }
     },
     "repositories": [
