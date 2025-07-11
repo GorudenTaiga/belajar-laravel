@@ -135,7 +135,6 @@ export default function IndexAuditPage({loginHistory}: loginLog) {
             rows={loginHistory}
             columns={column}
             initialState={{ pagination: { paginationModel }, sorting: {sortModel: [{field: 'id', sort: 'asc'}]} }}
-            checkboxSelection
           />
         </Paper>
       </main>
