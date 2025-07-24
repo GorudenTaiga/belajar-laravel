@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DashboardGrafik;
 use App\Models\User;
+use Date;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
@@ -83,6 +85,17 @@ class AdminUserController extends Controller
             ]);
 
             $user = User::create($validatedData);
+            if ($user) {
+                if ($dashboard = DashboardGrafik::where('created_at', Date::now()->toISOString())) {
+                    $dashboard->update([
+                        'count' => $user->count()
+                    ]);
+                } else {
+                    DashboardGrafik::create([
+                        'count' => $user->count()
+                    ]);
+                }
+            }
 
             // Pastikan role di-assign hanya jika ada dan valid
             if ($request->has('role') && !is_null($request->role)) {

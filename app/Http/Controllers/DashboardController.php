@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DashboardGrafik;
 use Inertia\Inertia;
 use Illuminate\Http\Request;
 use App\Models\FinancialMetric;
@@ -16,7 +17,9 @@ class DashboardController extends Controller
         return Inertia::render('Dashboard', [
             'financialMetrics' => $this->getFinancialMetrics(),
             'stats' => $this->getStats(),
+            'data' => DashboardGrafik::all()
         ]);
+        // return dd($this->count);
     }
     
 
