@@ -64,10 +64,10 @@ services:
         container_name: mssql-server
         restart: unless-stopped
         environment:
-            MSSQL_SA_PASSWORD: 'Sejati990099'
+            MSSQL_SA_PASSWORD: 'xxx' #buat password admin
             MSSQL_USER: 'user'
             MSSQL_DB_NAME: 'belajar-laravel'
-            MSSQL_PASSWORD: 'Sejati990099'
+            MSSQL_PASSWORD: 'xxx' #Isi dengan password yang ada pada .env
             ACCEPT_EULA: 'Y'
         ports:
             - '1433:1433'
