@@ -1,0 +1,79 @@
+services:
+    laravel-app:
+        build:
+            args:
+                user: laravel-user
+                uid: 1000
+            context: ./
+            dockerfile: Dockerfile
+        image: laravel-app-image
+        container_name: belajar-laravel-app_container
+        restart: unless-stopped
+        working_dir: /var/www
+        volumes:
+            - ./:/var/www
+        networks:
+            - laravel_app_network
+        depends_on:
+            - mssql
+
+    vite:
+        build:
+            args:
+                user: laravel-user
+                uid: 1000
+            context: .
+            dockerfile: Dockerfile
+        command: sh -c "npm install && npm run dev"
+        working_dir: /var/www
+        ports:
+            - '5173:5173'
+        volumes:
+            - ./:/var/www
+        networks:
+            - laravel_app_network
+
+    laravel-app-webserver:
+        image: nginx:latest
+        container_name: belajar-laravel-webserver_container
+        restart: unless-stopped
+        ports:
+            - '6162:80'
+        volumes:
+            - ./:/var/www
+            - ./docker-compose/nginx/:/etc/nginx/conf.d
+        networks:
+            - laravel_app_network
+
+    # mysql:
+    #     image: mysql:latest
+    #     container_name: belajar-laravel-mysql_container
+    #     restart: unless-stopped
+    #     environment:
+    #         MYSQL_USER: 'laravel-sql-user'
+    #         MYSQL_DATABASE: 'belajar-laravel'
+    #         MYSQL_PASSWORD: 'password'
+    #         MYSQL_ROOT_PASSWORD: 'password'
+    #     ports:
+    #         - '3337:3306'
+    #     networks:
+    #         - laravel_app_network
+
+    mssql:
+        image: mcr.microsoft.com/mssql/server:2019-latest
+        container_name: mssql-server
+        restart: unless-stopped
+        environment:
+            MSSQL_SA_PASSWORD: 'Sejati990099'
+            MSSQL_USER: 'user'
+            MSSQL_DB_NAME: 'belajar-laravel'
+            MSSQL_PASSWORD: 'Sejati990099'
+            ACCEPT_EULA: 'Y'
+        ports:
+            - '1433:1433'
+        networks:
+            - laravel_app_network
+
+networks:
+    laravel_app_network:
+        driver: bridge
